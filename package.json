@@ -1,0 +1,14 @@
+{
+  "name": "my-project-ai-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'static build'",
+    "start": "vercel dev"
+  }
+}

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MY project — AI Video Generator</title>
+  <meta name="description" content="Generate short AI videos from text prompts with MY project." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="logo">🎬</div>
+        <div class="brand-text">
+          <span class="brand-name">MY project</span>
+          <span class="brand-tag">AI Video</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <a href="#how">How it works</a>
+        <a href="#examples">Examples</a>
+        <a href="#generate" class="btn small">Try it</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-text">
+        <h1>Create videos from a sentence.</h1>
+        <p>Describe a scene and MY project will turn it into a short video clip using AI.</p>
+        <a href="#generate" class="btn primary">Generate a video</a>
+      </div>
+      <div class="hero-card glass">
+        <video id="heroVideo" autoplay muted loop playsinline>
+          <source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </section>
+
+    <section id="generate" class="generator container">
+      <h2>Try MY project</h2>
+      <form id="videoForm" class="gen-form">
+        <label for="prompt">Prompt</label>
+        <textarea id="prompt" name="prompt" rows="3" placeholder="e.g., A cinematic drone shot flying over neon-lit streets in the rain"></textarea>
+
+        <div class="grid">
+          <div class="field">
+            <label for="duration">Duration (s)</label>
+            <input id="duration" type="number" min="2" max="10" step="1" value="4" />
+          </div>
+          <div class="field">
+            <label for="seed">Seed (optional)</label>
+            <input id="seed" type="number" placeholder="random" />
+          </div>
+        </div>
+
+        <button class="btn primary" type="submit">Generate</button>
+        <div id="status" class="status"></div>
+      </form>
+
+      <div id="result" class="result hidden">
+        <div class="video-wrap glass">
+          <video id="outVideo" controls playsinline></video>
+        </div>
+        <div class="actions">
+          <a id="downloadLink" class="btn" href="#" download>Download MP4</a>
+          <button id="resetBtn" class="btn subtle">Generate another</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="container how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Write a clear, visual prompt.</li>
+        <li>Click <strong>Generate</strong>. We send your prompt to the Pika API.</li>
+        <li>When it’s done, your video appears below. Save or share it freely.</li>
+      </ol>
+    </section>
+
+    <section id="examples" class="container examples">
+      <h2>Prompt ideas</h2>
+      <div class="cards">
+        <button class="card example">A golden retriever wearing sunglasses riding a skateboard through a park at sunset</button>
+        <button class="card example">Close-up macro of raindrops rippling across a neon puddle, shallow depth of field</button>
+        <button class="card example">Aerial shot of waves hitting black sand beach, cinematic, 24fps film look</button>
+        <button class="card example">A tiny spaceship weaving through towering city skyscrapers at night, dramatic lighting</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> MY project. Built with ❤️.</span>
+      <a href="https://vercel.com" target="_blank" rel="noreferrer">Deploy on Vercel</a>
+    </div>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
